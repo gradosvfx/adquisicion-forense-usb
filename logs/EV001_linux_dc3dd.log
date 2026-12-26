@@ -1,0 +1,24 @@
+
+dc3dd 7.2.646 started at 2026-10-12 18:07:31 +0200
+compiled options:
+command line: dc3dd if=/dev/sdb hof=EV001_linux.dd hash=md5 hash=sha1 hash=sha256 log=EV001_linux_dc3dd.log
+device size: 30728832 sectors (probed),   15,733,161,984 bytes
+sector size: 512 bytes (probed)
+ 15733161984 bytes ( 15 G ) copied ( 100% ), 1457,56 s, 10 M/s
+ 15733161984 bytes ( 15 G ) hashed ( 100% ), 60,1651 s, 249 M/s
+
+input results for device `/dev/sdb':
+   30728832 sectors in
+   0 bad sectors replaced by zeros
+   c21f2e4d1c9a5d44ab88192fba48b10c (md5)
+   0acf9195b460f6ac217ac9325e3f7c79073b9764 (sha1)
+   3f9b98804e6f4b456269c3601bbd3f937c86982465f10002d538f72e824990ff (sha256)
+
+output results for file `EV001_linux.dd':
+   30728832 sectors out
+   [ok] c21f2e4d1c9a5d44ab88192fba48b10c (md5)
+   [ok] 0acf9195b460f6ac217ac9325e3f7c79073b9764 (sha1)
+   [ok] 3f9b98804e6f4b456269c3601bbd3f937c86982465f10002d538f72e824990ff (sha256)
+
+dc3dd completed at 2026-10-12 18:31:49 +0200
+

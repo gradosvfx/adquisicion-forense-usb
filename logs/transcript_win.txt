@@ -1,0 +1,262 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261012155635
+Nombre de usuario: DESKTOP-O8F2BKI\dylan
+Usuario RunAs: DESKTOP-O8F2BKI\dylan
+Nombre de la configuración: 
+Máquina: DESKTOP-O8F2BKI (Microsoft Windows NT 10.0.19045.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 7596
+PSVersion: 5.1.19041.2673
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.2673
+BuildVersion: 10.0.19041.2673
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es C:\CASO_PL-2026-014\LOGS\transcript_win.txt
+PS C:\Windows\system32> function prompt { "PS $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $($executionContext.SessionState.Path.CurrentLocation)> " }
+PS 2026-10-12 15:56:45 C:\Windows\system32>
+PS C:\Windows\system32> hostname
+DESKTOP-O8F2BKI
+PS 2026-10-12 15:56:51 C:\Windows\system32>
+PS C:\Windows\system32> whoami
+desktop-o8f2bki\dylan
+PS 2026-10-12 15:56:56 C:\Windows\system32>
+PS C:\Windows\system32> (Get-CimInstance Win32_OperatingSystem).Caption
+Microsoft Windows 10 Pro
+PS 2026-10-12 15:57:03 C:\Windows\system32>
+PS C:\Windows\system32> $PSVersionTable.PSVersion
+
+Major  Minor  Build  Revision
+-----  -----  -----  --------
+5      1      19041  2673
+
+
+PS 2026-10-12 15:57:09 C:\Windows\system32>
+PS C:\Windows\system32> Get-TimeZone | Select-Object Id, DisplayName
+
+Id                    DisplayName
+--                    -----------
+Romance Standard Time (UTC+01:00) Bruselas, Copenhague, Madrid, París
+
+
+PS 2026-10-12 15:57:14 C:\Windows\system32>
+PS C:\Windows\system32> w32tm /stripchart /computer:time.windows.com /samples:3 /dataonly
+Seguimiento time.windows.com [51.145.123.29:123].
+Recopilando 3 muestras.
+La hora actual es 12/10/2026 15:57:20.
+15:57:20, -02.1454508s
+15:57:22, -02.0662383s
+15:57:24, -01.9853381s
+PS 2026-10-12 15:57:24 C:\Windows\system32>
+PS C:\Windows\system32> reg add "HKLM\SYSTEM\CurrentControlSet\Control\StorageDevicePolicies" /v WriteProtect /t REG_DWORD /d 1 /f
+La operación se completó correctamente.
+PS 2026-10-12 15:58:43 C:\Windows\system32>
+PS C:\Windows\system32> reg query "HKLM\SYSTEM\CurrentControlSet\Control\StorageDevicePolicies" /v WriteProtect
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\StorageDevicePolicies
+    WriteProtect    REG_DWORD    0x1
+PS 2026-10-12 15:58:50 C:\Windows\system32>
+PS C:\Windows\system32>    Get-Volume | Where-Object DriveType -eq 'Removable' | Format-Table DriveLetter, FileSystemLabel, FileSystem, Size
+PS 2026-10-12 15:59:37 C:\Windows\system32>
+PS C:\Windows\system32>    Get-Volume | Where-Object DriveType -eq 'Removable' | Format-Table DriveLetter, FileSystemLabel, FileSystem, Size
+
+DriveLetter FileSystemLabel FileSystem Size
+----------- --------------- ---------- ----
+          E                               0
+
+
+PS 2026-10-12 16:00:40 C:\Windows\system32>
+PS C:\Windows\system32>    Set-Content -Path E:\prueba_escritura.txt -Value "prueba"
+Set-Content : No se encuentra la unidad. No existe ninguna unidad con el nombre 'E'.
+En línea: 1 Carácter: 4
++    Set-Content -Path E:\prueba_escritura.txt -Value "prueba"
++    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (E:String) [Set-Content], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.SetContentCommand
+Set-Content : No se encuentra la unidad. No existe ninguna unidad con el nombre 'E'.
+En línea: 1 Carácter: 4
++    Set-Content -Path E:\prueba_escritura.txt -Value "prueba"
++    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (E:String) [Set-Content], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.SetContentCommand
+
+PS 2026-10-12 16:00:54 C:\Windows\system32>
+PS C:\Windows\system32>    Get-Volume | Where-Object DriveType -eq 'Removable' | Format-Table DriveLetter, FileSystemLabel, FileSystem, Size
+
+DriveLetter FileSystemLabel FileSystem        Size
+----------- --------------- ----------        ----
+          E PENDRIVE        FAT32      30766252032
+
+
+PS 2026-10-12 16:04:46 C:\Windows\system32>
+PS C:\Windows\system32>    Set-Content -Path E:\prueba_escritura.txt -Value "prueba"
+Set-Content : El medio está protegido contra escritura.
+
+En línea: 1 Carácter: 4
++    Set-Content -Path E:\prueba_escritura.txt -Value "prueba"
++    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (E:\prueba_escritura.txt:String) [Set-Content], IOException
+    + FullyQualifiedErrorId : GetContentWriterIOError,Microsoft.PowerShell.Commands.SetContentCommand
+Set-Content : El medio está protegido contra escritura.
+
+En línea: 1 Carácter: 4
++    Set-Content -Path E:\prueba_escritura.txt -Value "prueba"
++    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (E:\prueba_escritura.txt:String) [Set-Content], IOException
+    + FullyQualifiedErrorId : GetContentWriterIOError,Microsoft.PowerShell.Commands.SetContentCommand
+
+PS 2026-10-12 16:04:50 C:\Windows\system32>
+PS C:\Windows\system32> Get-Disk | Where-Object BusType -eq 'USB' | Format-List Number, FriendlyName, SerialNumber, Size, LogicalSectorSize, PhysicalSectorSize, PartitionStyle, OperationalStatus
+PS 2026-10-12 16:08:58 C:\Windows\system32>
+PS C:\Windows\system32> Get-Disk | Where-Object BusType -eq 'USB' | Format-List Number, FriendlyName, SerialNumber, Size, LogicalSectorSize, PhysicalSectorSize, PartitionStyle, OperationalStatus
+
+
+Number             : 2
+FriendlyName       : Kingston DataTraveler 3.0
+SerialNumber       : 4E0F89D053C9
+Size               : 15733161984
+LogicalSectorSize  : 512
+PhysicalSectorSize : 512
+PartitionStyle     : MBR
+OperationalStatus  : Online
+
+
+
+PS 2026-10-12 16:09:07 C:\Windows\system32>
+PS C:\Windows\system32> Get-CimInstance Win32_DiskDrive | Where-Object InterfaceType -eq 'USB' | Format-List DeviceID, Model, SerialNumber, Size, PNPDeviceID
+
+
+DeviceID     : \\.\PHYSICALDRIVE2
+Model        : Kingston DataTraveler 3.0 USB Device
+SerialNumber : 4E0F89D053C9
+Size         : 15726735360
+PNPDeviceID  : USBSTOR\DISK&VEN_KINGSTON&PROD_DATATRAVELER_3.0&REV_PMAP\408D5C162FCCEF9039C72933&0
+
+
+
+PS 2026-10-12 16:09:09 C:\Windows\system32>
+PS C:\Windows\system32> Get-ChildItem HKLM:\SYSTEM\CurrentControlSet\Enum\USBSTOR | ForEach-Object { Get-ChildItem $_.PSPath } | Select-Object PSChildName
+
+PSChildName
+-----------
+408D5C162FCCEF9039C72933&0
+6466011110808397070&0
+04012fd775b25412fe7f8ed32be4ce3cd816c874afcfd7799b8817b5da10699
+
+
+PS 2026-10-12 16:09:15 C:\Windows\system32>
+**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261012163712
+Nombre de usuario: DESKTOP-O8F2BKI\dylan
+Usuario RunAs: DESKTOP-O8F2BKI\dylan
+Nombre de la configuración: 
+Máquina: DESKTOP-O8F2BKI (Microsoft Windows NT 10.0.19045.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 6088
+PSVersion: 5.1.19041.2673
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.2673
+BuildVersion: 10.0.19041.2673
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es C:\CASO_PL-2026-014\LOGS\transcript_win.txt
+PS C:\Windows\system32> function prompt { "PS $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $($executionContext.SessionState.Path.CurrentLocation)> " }
+PS 2026-10-12 16:37:17 C:\Windows\system32>
+PS C:\Windows\system32> cd D:\CASO_PL-2026-014\ADQ_WIN
+PS 2026-10-12 16:37:21 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> Get-Item .\EV001_win_raw.001 | Select-Object Name, Length
+
+Name                   Length
+----                   ------
+EV001_win_raw.001 15733161984
+
+
+PS 2026-10-12 16:37:28 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> "MD5","SHA1","SHA256" | ForEach-Object { Get-FileHash .\EV001_win_raw.001 -Algorithm $_ }
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+MD5             C21F2E4D1C9A5D44AB88192FBA48B10C                                       D:\CASO_PL-2026-014\ADQ_WIN\E...
+SHA1            0ACF9195B460F6AC217AC9325E3F7C79073B9764                               D:\CASO_PL-2026-014\ADQ_WIN\E...
+SHA256          3F9B98804E6F4B456269C3601BBD3F937C86982465F10002D538F72E824990FF       D:\CASO_PL-2026-014\ADQ_WIN\E...
+
+
+PS 2026-10-12 16:47:41 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> Get-FileHash .\EV001_win_e01.E01 -Algorithm SHA256
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          26361F6A250BE5E2D569632A4867C24CD3933BD27E0B1C0749883D18A5A4109B       D:\CASO_PL-2026-014\ADQ_WIN\EV...
+
+
+PS 2026-10-12 16:48:38 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> cd D:\CASO_PL-2026-014\ADQ_WIN
+PS 2026-10-12 16:58:37 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> attrib +R *.E01
+
+PS 2026-10-12 16:58:41 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> attrib +R *.001
+
+PS 2026-10-12 16:58:47 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> Get-FileHash .\*.E01, .\*.001 -Algorithm SHA256 | Format-List | Out-File -Encoding utf8 C:\CASO_PL-2026-014\LOGS\hashes_win_sha256.txt
+PS 2026-10-12 17:00:04 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> Copy-Item .\EV001_win_e01.E01.txt C:\CASO_PL-2026-014\LOGS\
+PS 2026-10-12 17:04:45 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> Get-ChildItem C:\CASO_PL-2026-014\LOGS
+
+
+    Directorio: C:\CASO_PL-2026-014\LOGS
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12/10/2026     16:56           3230 EV001_win_e01.E01.txt
+-a----        12/10/2026     17:00            329 hashes_win_sha256.txt
+-a----        12/10/2026     16:09           6950 transcript_win.txt
+
+
+PS 2026-10-12 17:04:55 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> Get-Content C:\CASO_PL-2026-014\LOGS\hashes_win_sha256.txt
+
+
+Algorithm : SHA256
+Hash      : 26361F6A250BE5E2D569632A4867C24CD3933BD27E0B1C0749883D18A5A4109B
+Path      : D:\CASO_PL-2026-014\ADQ_WIN\EV001_win_e01.E01
+
+Algorithm : SHA256
+Hash      : 3F9B98804E6F4B456269C3601BBD3F937C86982465F10002D538F72E824990FF
+Path      : D:\CASO_PL-2026-014\ADQ_WIN\EV001_win_raw.001
+
+
+
+PS 2026-10-12 17:05:26 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> attrib +R *.E01
+
+PS 2026-10-12 17:05:47 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> attrib +R *.001
+
+PS 2026-10-12 17:05:51 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> Get-ChildItem D:\CASO_PL-2026-014\ADQ_WIN | Format-Table Name, Attributes, Length
+
+Name                         Attributes      Length
+----                         ----------      ------
+EV001_win_e01.E01     ReadOnly, Archive 13306832306
+EV001_win_e01.E01.txt           Archive        3230
+EV001_win_raw.001     ReadOnly, Archive 15733161984
+EV001_win_raw.001.txt           Archive        2383
+
+
+PS 2026-10-12 17:05:59 D:\CASO_PL-2026-014\ADQ_WIN>
+PS C:\Windows\system32> Stop-Transcript
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261012170613
+**********************

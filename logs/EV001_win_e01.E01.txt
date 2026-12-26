@@ -1,0 +1,71 @@
+﻿Created By Exterro® FTK® Imager 8.3.0.27 
+
+Case Information: 
+Case Number: PL-2026-014
+Evidence Number: EV-001
+Unique description: Pendrive USB Kingston DataTraveler 3.0 16 GB S/N 4E0F89D053C9
+Examiner: DGRA01
+Notes: Adquisicion Windows - FTK Imager 8.3.0.27 - WriteProtect=1 - 12/10/2026 16:15:00
+Encrypted Password : N/A
+
+Computer Name: DESKTOP-O8F2BKI
+Windows Edition: Windows 10 Pro
+Windows Version: Microsoft Windows 6.3.19045.2965
+OS build: 6.3.19045
+Processor: Intel(R) Core(TM) Ultra 9 275HX
+Installed RAM: 16 GB
+
+--------------------------------------------------------------
+
+Information for D:\CASO_PL-2026-014\ADQ_WIN\EV001_win_e01:
+
+Physical Evidentiary Item (Source) Information:
+  [Device Info]
+    Source Type: Physical
+  [Drive Geometry]
+    Cylinders: 1.912
+    Tracks per Cylinder: 255
+    Sectors per Track: 63
+    Bytes per Sector: 512
+    Sector Count: 30.728.832
+  [Physical Drive Information]
+    Drive Model: Kingston DataTraveler 3.0 USB Device
+    Drive Serial Number: 4E0F89D053C9
+    Drive Interface Type: USB
+    Removable drive: True
+    Source data size: 15004 MB
+    Sector count:    30728832
+  [Computed Hashes]
+    MD5 Hash:    c21f2e4d1c9a5d44ab88192fba48b10c
+    SHA1 Hash:   0acf9195b460f6ac217ac9325e3f7c79073b9764
+
+Verification Definitions:
+  Computed hash: The hash calculated of the source media during the creation or verify process
+  Stored verification hash: The hash calculated during image acquisition and stored inside the image
+  Report hash: The hash calculated during image acquisition and stored in the image summary report
+
+Image Information:
+  Acquisition started:   Mon Oct 12 16:16:39 2026 (2026-10-12T14:16:39Z)
+  Acquisition finished:  Mon Oct 12 16:21:51 2026 (2026-10-12T14:21:51Z)
+  Segment list:
+    D:\CASO_PL-2026-014\ADQ_WIN\EV001_win_e01.E01
+
+Image Verification Results:
+  Verification started:  Mon Oct 12 16:21:51 2026 (2026-10-12T14:21:51Z)
+  Verification finished: Mon Oct 12 16:23:33 2026 (2026-10-12T14:23:33Z)
+  MD5 - Computed hash:             c21f2e4d1c9a5d44ab88192fba48b10c : verified
+  MD5 - Stored verification hash:  c21f2e4d1c9a5d44ab88192fba48b10c : verified
+  MD5 - Report hash:               c21f2e4d1c9a5d44ab88192fba48b10c : verified
+  SHA1 - Computed hash:            0acf9195b460f6ac217ac9325e3f7c79073b9764 : verified
+  SHA1 - Stored verification hash: 0acf9195b460f6ac217ac9325e3f7c79073b9764 : verified
+  SHA1 - Report hash:              0acf9195b460f6ac217ac9325e3f7c79073b9764 : verified
+
+Image Verification Results:
+  Verification started:  Mon Oct 12 16:52:30 2026 (2026-10-12T14:52:30Z)
+  Verification finished: Mon Oct 12 16:56:05 2026 (2026-10-12T14:56:05Z)
+  MD5 - Computed hash:             c21f2e4d1c9a5d44ab88192fba48b10c : verified
+  MD5 - Stored verification hash:  c21f2e4d1c9a5d44ab88192fba48b10c : verified
+  MD5 - Report hash:               c21f2e4d1c9a5d44ab88192fba48b10c : verified
+  SHA1 - Computed hash:            0acf9195b460f6ac217ac9325e3f7c79073b9764 : verified
+  SHA1 - Stored verification hash: 0acf9195b460f6ac217ac9325e3f7c79073b9764 : verified
+  SHA1 - Report hash:              0acf9195b460f6ac217ac9325e3f7c79073b9764 : verified
