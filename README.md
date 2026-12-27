@@ -51,6 +51,8 @@ Los hashes de los **contenedores E01** son distintos entre sí y respecto al med
 | E01 de Windows (13,3 GB, comprimido) | `26361f6a250be5e2d569632a4867c24cd3933bd27e0b1c0749883d18a5a4109b` |
 | E01 de Linux (segmento 1 de 11) | `21c6f4dbc912dc6a8053bcb108c21a05d1f8db899ced08ba4346e6227ddca119` |
 
+![Verificación de la imagen E01 en FTK Imager: los hashes coinciden](capturas/05_ftk_verify_e01.png)
+
 ## Incidente destacado: un dispositivo con lecturas no reproducibles
 
 El primer pendrive preparado como evidencia (un modelo genérico identificado como «VendorCo ProductCode») devolvió **un hash del medio distinto en cada lectura**, con el bloqueo de escritura activo y sin que las herramientas detectaran sectores defectuosos:
@@ -60,6 +62,8 @@ El primer pendrive preparado como evidencia (un modelo genérico identificado co
 | 1 · E01 | `aaf713f088195f66a67c944d0b3afaaa` |
 | 2 · RAW | `66e45667dc9f672fd1f42ec9347ff1b4` |
 | 3 · E01 | `cc7f4427c0478ccaa5b633b1f2d0740f` |
+
+![Tercera lectura del dispositivo descartado, con un hash distinto a los anteriores](capturas/10_hashes_inestables.png)
 
 En lugar de quedarme con uno de los resultados, descarté el dispositivo por **lecturas no reproducibles**, documenté la incidencia y repetí todo el proceso desde la preparación con otro pendrive. Con el nuevo dispositivo, las cuatro adquisiciones coincidieron. El análisis completo está en [lecciones.md](lecciones.md).
 
@@ -86,7 +90,7 @@ En lugar de quedarme con uno de los resultados, descarté el dispositivo por **l
 | `06_hashes_powershell.png` | Hashes del RAW y del contenedor E01 con `Get-FileHash` |
 | `07_validacion_linux.png` | `blockdev --setro`, montaje forzado a solo lectura y `touch` rechazado |
 | `08_dc3dd.png` | Resumen de dc3dd: hashes del origen y verificación `[ok]` del destino |
-| `09_ewfacquire_ewfverify.png` | Hashes de ewfacquire y `ewfverify: SUCCESS` |
+| `09_ewfacquire_ewfverify.png` | Hashes de ewfacquire y `ewfacquire: SUCCESS` |
 | `10_hashes_inestables.png` | El *Verify Results* con un hash distinto en el dispositivo descartado |
 
 ## Logs incluidos
